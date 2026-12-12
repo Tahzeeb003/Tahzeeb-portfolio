@@ -6,41 +6,43 @@
 <title>Tahzeeb Anwar | Manual QA Engineer</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#f4f6f8;--surface:#fff;--ink:#14213d;--muted:#55627a;--line:#d9dfe7;--accent:#0b7f86;--accent-ink:#fff;--chip:#e6f1f2;--cardtint:#eceffa;--title:#143a8c;
+:root{--bg:#fff;--surface:#fff;--ink:#1c2a4a;--muted:#6b7a94;--line:#dfe4ee;--accent:#3d72dc;--accent-ink:#fff;--chip:#e8eefc;--cardtint:#eef0fb;--title:#0b44a8;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1522;--surface:#162033;--ink:#eef2f8;--muted:#9fadc4;--line:#27334a;--accent:#3cc4cb;--accent-ink:#06222a;--chip:#173340;--cardtint:#1a2641;--title:#8fb4ff}}
-:root[data-theme="dark"]{--cardtint:#1a2641;--title:#8fb4ff;--bg:#0e1522;--surface:#162033;--ink:#eef2f8;--muted:#9fadc4;--line:#27334a;--accent:#3cc4cb;--accent-ink:#06222a;--chip:#173340}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1522;--surface:#162033;--ink:#eef2f8;--muted:#9fadc4;--line:#27334a;--accent:#6f9bff;--accent-ink:#0b1a3a;--chip:#1c2b4d;--cardtint:#1a2641;--title:#8fb4ff}}
+:root[data-theme="dark"]{--cardtint:#1a2641;--title:#8fb4ff;--bg:#0e1522;--surface:#162033;--ink:#eef2f8;--muted:#9fadc4;--line:#27334a;--accent:#6f9bff;--accent-ink:#0b1a3a;--chip:#1c2b4d}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
 a{color:inherit}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav{display:flex;align-items:center;gap:22px;height:56px}
-nav .logo{font-weight:800;text-decoration:none;margin-right:auto}
-nav a:not(.logo){text-decoration:none;color:var(--muted);font-size:.95rem}
-nav a:not(.logo):hover{color:var(--ink)}
+nav .logo{font-weight:800;text-decoration:none;margin-right:auto;color:var(--title)}
+nav a:not(.logo){text-decoration:none;color:var(--title);font-weight:700;font-size:1.02rem}
+nav a:not(.logo):hover{color:var(--accent)}
+nav a.in{display:flex;align-items:center;height:26px;padding-left:18px;border-left:1.5px solid currentColor}
 header{transition:background .25s,border-color .25s}
 header.scrolled{background:var(--accent);border-color:var(--accent)}
 header.scrolled nav a,header.scrolled nav a:not(.logo):hover{color:var(--accent-ink)}
-.theme{background:none;border:1.5px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center}
+.theme{background:none;border:0;color:var(--title);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center}
 header.scrolled .theme{border-color:var(--accent-ink);color:var(--accent-ink)}
 .theme:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:72px 0 48px}
-.hero p.hi{margin:0;color:var(--muted);font-size:1.1rem}
-h1{font-size:clamp(2.4rem,7vw,4.4rem);line-height:1.02;margin:6px 0 16px;font-weight:800;letter-spacing:-.02em}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:64px 0 72px}
+.hero p.hi{margin:8px 0 4px;font-size:.875rem;font-weight:600;color:var(--ink);opacity:.8}
+h1{font-size:1.875rem;line-height:1.1;margin:0 0 8px;font-weight:800;color:var(--title)}
+@media(min-width:761px){.hero p.hi{font-size:1.25rem;margin:0 0 4px}h1{font-size:3rem;margin-bottom:16px}.lead{font-size:1rem}}
 .role{font-size:1.15rem;font-weight:600;color:var(--accent);margin:0 0 14px}
-.lead{color:var(--muted);max-width:52ch;margin:0 0 24px}
+.lead{color:var(--muted);font-size:.75rem;max-width:52ch;margin:0 0 24px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;border:1.5px solid var(--accent)}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.avatar{object-fit:cover;aspect-ratio:1;max-width:260px;width:100%;margin:0 auto;border-radius:50%;background:var(--chip);border:2px solid var(--line);display:grid;place-items:center;font-size:5.5rem;font-weight:800;color:var(--accent)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:24px}
-.stat{padding:22px 18px;text-align:center;border-left:1px solid var(--line)}
+.avatar{object-fit:cover;aspect-ratio:1;max-width:350px;width:100%;margin:0 0 0 auto;border-radius:50%;background:var(--chip)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--accent);color:var(--accent-ink);border-radius:20px;overflow:hidden;max-width:525px;margin-top:28px}
+.stat{padding:18px 8px;text-align:center;border-left:1px solid rgba(255,255,255,.7);display:flex;flex-direction:column;justify-content:center}
 .stat:first-child{border-left:0}
-.stat b{display:block;font-size:2.1rem;line-height:1.1}
-.stat span{color:var(--muted);font-size:.85rem}
+.stat b{display:block;font-size:2.4rem;line-height:1.1;font-weight:800}
+.stat span{font-size:.68rem;text-transform:uppercase;font-weight:600;line-height:1.2;margin-top:4px}
 section{padding:48px 0}
 h2{font-size:1.8rem;margin:0 0 24px;letter-spacing:-.01em}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
@@ -101,12 +103,21 @@ footer p{color:var(--muted);margin:0 0 18px}
 @media(prefers-reduced-motion:reduce){.pcard,.group,.job,.chip,.tag,.art,.edu div{transition:none}.pcard:hover,.pcard:hover .art,.group:hover,.job:hover,.edu div:hover,.chip:hover,.tag:hover{transform:none}}
 @media(max-width:760px){.pcard{grid-template-columns:1fr;padding:22px}.art{order:-1;max-width:160px;justify-self:start}}
 @media(max-width:760px){
-.hero{grid-template-columns:1fr;padding-top:40px}
-.avatar{max-width:180px;font-size:3.6rem;order:-1;margin:0}
-.stats{grid-template-columns:1fr 1fr}
-.stat:nth-child(3){border-left:0}
-.stat:nth-child(n+3){border-top:1px solid var(--line)}
-nav{gap:14px}
+.hero{grid-template-columns:1fr;padding-top:40px;text-align:center;gap:20px}
+.hero .lead{margin-left:auto;margin-right:auto}
+.hero .btns{justify-content:center}
+.avatar{max-width:150px;order:-1;margin:0 auto}
+.stats{margin-left:auto;margin-right:auto}
+.stat b{font-size:1.7rem}
+.stat span{font-size:.58rem}
+html{scroll-padding-top:100px}
+nav{flex-wrap:wrap;height:auto;padding:8px 0;gap:4px 12px}
+nav .logo{white-space:nowrap;order:1}
+nav .theme{order:2}
+nav::after{content:"";order:2;flex-basis:100%;height:0}
+nav a:not(.logo){order:3;font-size:.88rem}
+nav a[href*="linkedin"]{display:none}
+nav a:not(.logo):not([href*="linkedin"]){flex:1;text-align:center;padding:4px 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -120,7 +131,7 @@ nav{gap:14px}
 <a href="#experience">Experience</a>
 <a href="#projects">Projects</a>
 <a href="#contact">Contact</a>
-<a href="https://www.linkedin.com/in/tahzeeb-anwar-6b1861228/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="in" href="https://www.linkedin.com/in/tahzeeb-anwar-6b1861228/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
 <button class="theme" id="theme" type="button" aria-label="Switch to night mode"></button>
 </nav></div>
 </header>
@@ -128,24 +139,16 @@ nav{gap:14px}
 <main class="wrap" id="top">
 <div class="hero">
 <div>
-<!-- <div class="md:max-w-[600px] text-center md:text-left">…</div> -->
 <p class="hi">Hi, my name is</p>
 <h1>Tahzeeb Anwar</h1>
-<p class="lead">I test desktop, Android and web applications, including a government school website, and report bugs clearly so teams ship with fewer surprises. Manual and API testing are my core work.
-</p>
-<div class="btns">
-<a class="btn primary" href="#projects">See my projects</a>
-<a class="btn" href="mailto:tahzeeb051@gmail.com">Email me</a>
+<p class="lead">I test desktop, Android and web applications, including a government school website, and report bugs clearly so teams ship with fewer surprises. Manual and API testing are my core work.</p>
+<div class="stats">
+<div class="stat"><b>2,500+</b><span>Test cases executed</span></div>
+<div class="stat"><b>360+</b><span>Defects reported</span></div>
+<div class="stat"><b>7</b><span>Projects tested</span></div>
 </div>
 </div>
 <img class="avatar" src="photo.jpg" alt="Tahzeeb Anwar">
-</div>
-
-<div class="stats">
-<div class="stat"><b>2,500+</b><span>test cases executed</span></div>
-<div class="stat"><b>360+</b><span>defects reported</span></div>
-<div class="stat"><b>7</b><span>projects tested</span></div>
-<div class="stat"><b>2</b><span>QA roles</span></div>
 </div>
 
 <section id="skills">
